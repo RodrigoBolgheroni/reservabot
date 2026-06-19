@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reservabot"
+version = "0.1.0"
+description = "Automacao local de reservas via WhatsApp Web e Groq"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "selenium==4.44.0",
+    "webdriver-manager==4.1.2",
+    "pyperclip==1.11.0",
+    "groq==1.4.0",
+    "APScheduler==3.11.2",
+    "pandas==3.0.3",
+    "openpyxl==3.1.5",
+    "python-dotenv==1.2.2",
+    "certifi==2026.5.20",
+    "truststore==0.10.4",
+]
+
+[project.scripts]
+reservabot = "run:main"
+reservabot-preflight = "preflight:main"
+reservabot-setup = "setup_project:criar_estrutura"
+reservabot-audit = "scripts.audit_spec:main"
+reservabot-smoke = "scripts.smoke_offline:main"
+reservabot-check-groq = "scripts.check_groq:main"
+reservabot-reset-state = "scripts.reset_state:main"
+reservabot-seed-test-contact = "scripts.seed_test_contact:main"
+reservabot-whatsapp-smoke = "scripts.whatsapp_smoke:main"
+
+[tool.setuptools]
+py-modules = ["run", "preflight", "setup_project"]
+packages = ["services", "scheduler", "scripts"]
+
+[tool.reservabot]
+phase = "1"
+channel = "selenium"
+dashboard = "static-html"
+storage = "xlsx-json"

@@ -1,0 +1,11 @@
+.env
+.venv/
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+data/chrome_profile/
+data/chrome_profile_debug/
+*.log
